@@ -120,6 +120,7 @@ button:hover {
     padding: 2%;
     background-color: black;
     color: white;
+    border-radius: 12px;
 }
 
 .socials {
@@ -130,40 +131,50 @@ button:hover {
 .socials img {
     transition: transform 0.2s ease;
     border: 2px solid black;
+    border-radius: 7px;
 }
 
 .socials a:hover img,
 .socials a:focus img {
-    animation: wobble 0.8s ease-in-out;
+    animation: wobble 0.9s ease-in-out;
 }
 
 @keyframes wobble {
     0%, 100% { transform: translateX(0) rotate(0); }
-    15% { transform: translateX(-8px) rotate(-7deg); }
-    30% { transform: translateX(8px) rotate(7deg); }
-    45% { transform: translateX(-5px) rotate(-5deg); }
-    60% { transform: translateX(5px) rotate(5deg); }
-    75% { transform: translateX(-2px) rotate(-2deg); }
+    15% { transform: translateX(-12px) rotate(-10deg); }
+    30% { transform: translateX(12px) rotate(10deg); }
+    45% { transform: translateX(-8px) rotate(-7deg); }
+    60% { transform: translateX(8px) rotate(7deg); }
+    75% { transform: translateX(-3px) rotate(-3deg); }
 }
 
 .faq details {
-    border-bottom: 1px solid #ddd;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    margin-bottom: 10px;
     padding: 0; /* move header padding onto the summary so the whole header is clickable */
+    background: rgba(255, 255, 255, 0.12);
     transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     transform-origin: top center;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .faq details:hover {
-        transform: translateY(-2px) scaleY(1.05);
-        background-color: rgba(255,255,255,0.05);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+        background-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 }
 
 .faq summary {
+    display: block;
     width: 100%;
-    padding: 12px 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+}
+
+.faq details[open] > summary {
+    font-weight: bold;
 }
 
 .faq summary::-webkit-details-marker {
@@ -175,7 +186,7 @@ button:hover {
 }
 
 .faq p {
-    margin-left: 10pt;
+    margin: 0 14px 12px;
 }
 
 .faq {
@@ -202,6 +213,7 @@ button:hover {
 
 .faq details {
     width: 100%;
+    box-sizing: border-box;
 }
 
 .me-img {
@@ -230,6 +242,7 @@ h2 {
     background: black;
     color: #fffbeb;
     letter-spacing: 0.08em;
+    border-radius: 7px;
 }
 
 button {
