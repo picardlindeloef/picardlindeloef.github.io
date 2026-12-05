@@ -12,18 +12,6 @@
 
     <h1 onclick="playSound()">Lindelöf</h1>
 
-    <div class="outer-banner" role="group" aria-label="Site updates">
-      <div class="banner">
-        <p id="banner-text" aria-live="polite">
-          Under Construction. Hier ändert sich vielleicht mal was, vertrau.
-        </p>
-      </div>
-      <div class="banner-controls" role="group" aria-label="Banner controls">
-        <button id="next-track" type="button" aria-label="Next message" title="Next message" onclick="nextBannerTrack()">⏭</button>
-        <button id="pause" type="button" aria-label="Pause scrolling" title="Pause scrolling" aria-pressed="false" onclick="pauseBannerAnimation()">❚❚</button>
-      </div>
-    </div>
-
     <div class="rotate-hint">
       <p class="hint-style">
         Designed for widescreen. 
@@ -109,35 +97,6 @@
 
   </div>
   <script>
-    const bannerTracks = [
-      'Under Construction. Hier ändert sich vielleicht mal was, vertrau.',
-      'Was machen Sachen?',
-      'Danke fürs Vorbeischauen.'
-    ];
-    let currentBannerTrack = 0;
-
-    function nextBannerTrack() {
-      currentBannerTrack = (currentBannerTrack + 1) % bannerTracks.length;
-      const text = document.getElementById('banner-text');
-      const isPaused = document.getElementById('pause').getAttribute('aria-pressed') === 'true';
-      text.textContent = bannerTracks[currentBannerTrack];
-      text.style.animation = 'none';
-      text.offsetHeight;
-      text.style.animation = '';
-      text.style.animationPlayState = isPaused ? 'paused' : 'running';
-    }
-
-    function pauseBannerAnimation() {
-      const text = document.getElementById('banner-text');
-      const btn = document.getElementById('pause');
-      const isPaused = btn.getAttribute('aria-pressed') === 'true';
-      text.style.animationPlayState = isPaused ? 'running' : 'paused';
-      btn.textContent = isPaused ? '❚❚' : '▶';
-      btn.setAttribute('aria-pressed', String(!isPaused));
-      btn.setAttribute('aria-label', isPaused ? 'Pause scrolling' : 'Resume scrolling');
-      btn.title = isPaused ? 'Pause scrolling' : 'Resume scrolling';
-    }
-    
     function playSound() {
       const audio = new Audio('crunch.m4a');
       audio.play();
