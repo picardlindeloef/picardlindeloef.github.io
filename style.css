@@ -21,6 +21,10 @@ a:hover {
     cursor: url("icons/pointer.png") 8 8, none;
 }
 
+a {
+    color: #3f2418;
+}
+
 .margin-headings {
     margin: 20pt;
     margin-top: 75pt;
@@ -90,6 +94,40 @@ a:hover {
 .socials a:hover img,
 .socials a:focus img {
     animation: wobble 0.9s ease-in-out;
+}
+
+.recommendations {
+    width: min(100%, 800px);
+    box-sizing: border-box;
+}
+
+.recommendations p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    margin: 0 0 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.recommendations span {
+    font-size: 0.85em;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .recommendations p {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .recommendations span {
+        text-align: left;
+    }
 }
 
 @keyframes wobble {
